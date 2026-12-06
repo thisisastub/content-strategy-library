@@ -24,7 +24,7 @@ const SITE = 'https://contentstrategylibrary.com';
 const AUTHOR = { name: 'Tommy Stubblefield', url: 'https://stubblefield.info' };
 const GA_MEASUREMENT_ID = 'G-HV8NC230YM'; // Google Analytics 4 (GA4), property "ConStratLib site"
 const WEB3FORMS_ACCESS_KEY = '2e290c09-02e0-4e55-b53f-0c238871ff5a'; // public by design; matches js/app.js
-const OG_IMAGE = SITE + '/images/og-default.png'; // 1200x630 branded share card
+const OG_IMAGE = SITE + '/images/og-default.png?v=2'; // 1200x630 branded share card
 const FIRST_PUBLISHED = '2026-01-01';
 const FIRST_PUBLISHED_ISO = FIRST_PUBLISHED + 'T00:00:00+00:00';
 // The build timestamp (BUILD_DATE / BUILD_ISO) is derived below,

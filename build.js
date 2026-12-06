@@ -270,6 +270,22 @@ function stampLastUpdated(iso) {
   return null;
 }
 
+/* ---------- asset versions ---------- */
+// Cloudflare caches CSS and JS for hours, so every link to them carries a short
+// hash of the file (?v=...). A changed file gets a new URL and visitors fetch it
+// at once; an unchanged file keeps its URL and stays cached. app.js is hashed
+// without its LAST_UPDATED line, which stampLastUpdated rewrites after the
+// pages are written, so the footer stamp alone never changes the tag.
+const assetVersions = {};
+function asset(url) {
+  if (!assetVersions[url]) {
+    let buf = fs.readFileSync(path.join(ROOT, url.replace(/^\//, '')));
+    if (url === '/js/app.js') buf = Buffer.from(buf.toString('utf8').replace(/const LAST_UPDATED = '[^']*';/, ''), 'utf8');
+    assetVersions[url] = crypto.createHash('sha1').update(buf).digest('hex').slice(0, 10);
+  }
+  return url + '?v=' + assetVersions[url];
+}
+
 /* ---------- shared page chrome ---------- */
 // The GA consent-default snippet stays inline so it runs before gtag.js arrives.
 // The CSP allows it by hash rather than 'unsafe-inline'; the hash is computed
@@ -333,7 +349,7 @@ function head(opts) {
     '  <meta name="twitter:image" content="' + OG_IMAGE + '">',
     '  <meta name="twitter:image:alt" content="Content Strategy Library">',
     '  <link rel="icon" type="image/png" href="/images/library-icon.png">',
-    '  <link rel="stylesheet" href="/css/styles.css">',
+    '  <link rel="stylesheet" href="' + asset('/css/styles.css') + '">',
     ldTags ? '  ' + ldTags : '',
     '</head>'
   ].filter((l) => l !== '').join('\n');
@@ -389,20 +405,20 @@ function siteFooterStatic() {
 function bootScripts() {
   return [
     '</main>',
-    '<script src="/vendor/pptxgen.bundle.js" defer></script>',
-    '<script src="/vendor/docx.umd.js" defer></script>',
-    '<script src="/vendor/pdf-lib.min.js" defer></script>',
-    '<script src="/vendor/xlsx.full.min.js" defer></script>',
-    '<script src="/js/data.js"></script>',
-    '<script src="/js/icons.js"></script>',
-    '<script src="/js/linkify.js"></script>',
-    '<script src="/js/tooldetail.js"></script>',
-    '<script src="/js/updates.js"></script>',
-    '<script src="/js/plan.js"></script>',
-    '<script src="/js/video.js"></script>',
-    '<script src="/js/templates.js"></script>',
-    '<script src="/js/consent.js" defer></script>',
-    '<script src="/js/app.js"></script>',
+    '<script src="' + asset('/vendor/pptxgen.bundle.js') + '" defer></script>',
+    '<script src="' + asset('/vendor/docx.umd.js') + '" defer></script>',
+    '<script src="' + asset('/vendor/pdf-lib.min.js') + '" defer></script>',
+    '<script src="' + asset('/vendor/xlsx.full.min.js') + '" defer></script>',
+    '<script src="' + asset('/js/data.js') + '"></script>',
+    '<script src="' + asset('/js/icons.js') + '"></script>',
+    '<script src="' + asset('/js/linkify.js') + '"></script>',
+    '<script src="' + asset('/js/tooldetail.js') + '"></script>',
+    '<script src="' + asset('/js/updates.js') + '"></script>',
+    '<script src="' + asset('/js/plan.js') + '"></script>',
+    '<script src="' + asset('/js/video.js') + '"></script>',
+    '<script src="' + asset('/js/templates.js') + '"></script>',
+    '<script src="' + asset('/js/consent.js') + '" defer></script>',
+    '<script src="' + asset('/js/app.js') + '"></script>',
     '</body>',
     '</html>'
   ].join('\n');

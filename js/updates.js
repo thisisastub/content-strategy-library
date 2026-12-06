@@ -14,7 +14,7 @@ window.UPDATES = [
     "heroVideo": "/images/best-of-2026-hero.mp4",
     "body": [
       "This year the Content Strategy Library starts recognizing the resources, tools, and people that moved content strategy forward. Best of 2026 covers frameworks, books, newsletters, podcasts, training, templates, and the practitioners and teams doing the work.",
-      "Honorees will be listed on the Best of 2026 page as they are announced. Each one receives a badge to display on their own site, linking back to the category they were recognized in.",
+      "Honorees will be listed on the Best of 2026 page as they are announced. Each one receives a badge to display on their own site.",
       "If you know something that belongs on the list, suggest it through the submission form."
     ],
     "cta": {
@@ -55,8 +55,8 @@ window.UPDATES = [
   }
 ];
 
-/* Best of 2026 categories. Honorees are announced later; the page ships
-   with every row in its "to be announced" state. */
+/* Best of 2026 categories. A category with an `honoree` shows it on the
+   page; the rest stay in their "to be announced" state. */
 window.AWARD_CATEGORIES = [
   {
     "name": "Framework of the year",
@@ -64,19 +64,46 @@ window.AWARD_CATEGORIES = [
   },
   {
     "name": "Book",
-    "desc": "A book that practitioners kept reaching for this year."
+    "desc": "A book that practitioners kept reaching for this year.",
+    "honoree": {
+      "name": "Content Foundations",
+      "by": "Erika Heald",
+      "url": "https://contentfoundationsbook.com/",
+      "img": "/images/honorees/content-foundations.png",
+      "why": "A practical guide to replacing scattered, one-off content with systems that scale, including how to use AI without losing your brand voice. It covers brand voice, minimum viable style guides, personas, templates, intake, and governance."
+    }
   },
   {
     "name": "Newsletter",
-    "desc": "A regular read that made the practice sharper."
+    "desc": "A regular read that made the practice sharper.",
+    "honoree": {
+      "name": "Superpath",
+      "url": "https://www.superpath.co/newsletter",
+      "img": "/images/honorees/superpath.png",
+      "why": "It covers the operational side most newsletters skip: salaries, hiring, how content teams are structured, and tool stacks. Zapier named it the best marketing newsletter for content marketers in 2026."
+    }
   },
   {
     "name": "Podcast",
-    "desc": "A show worth the commute for anyone working in content."
+    "desc": "A show worth the commute for anyone working in content.",
+    "honoree": {
+      "name": "Digital Practice Insights",
+      "by": "Larry Swanson",
+      "url": "https://ellessmedia.com/dpi/",
+      "img": "/images/honorees/digital-practice-insights.png",
+      "why": "Formerly Content Strategy Insights. Since 2017, Swanson has recorded more than 200 interviews with experts across content, IA, design, product, technical communication, and AI, one of the deepest archives of practitioner conversations in the field."
+    }
   },
   {
     "name": "Course or training",
-    "desc": "Teaching that turned people into better strategists."
+    "desc": "Teaching that turned people into better strategists.",
+    "honoree": {
+      "name": "Content strategy: leading change",
+      "by": "Content Design London",
+      "url": "https://contentdesign.london/shop/content-strategy-leading-change-revised",
+      "img": "/images/honorees/content-design-london.png",
+      "why": "Two days of live training for content professionals who need to change how their whole organization creates content, including strategists ready to move past the strategy document."
+    }
   },
   {
     "name": "Template or toolkit",
@@ -91,7 +118,14 @@ window.AWARD_CATEGORIES = [
 window.AWARD_INFLUENCERS = [
   {
     "name": "Lifetime contribution",
-    "desc": "Someone whose work over many years shaped how the field thinks and works."
+    "desc": "Someone whose work over many years shaped how the field thinks and works.",
+    "honoree": {
+      "name": "Kristina Halvorson",
+      "by": "Founder of Brain Traffic and Confab",
+      "url": "https://www.braintraffic.com/podcast",
+      "img": "/images/honorees/kristina-halvorson.png",
+      "why": "She wrote Content Strategy for the Web, founded Brain Traffic, and launched Confab, the content strategy conference, in Minneapolis in 2011. Her team went on to create Button, the content design conference. Over 25 years she helped make content strategy a discipline."
+    }
   },
   {
     "name": "Educator",
@@ -107,6 +141,13 @@ window.AWARD_INFLUENCERS = [
   },
   {
     "name": "Community builder",
-    "desc": "Someone who created spaces where practitioners learn from each other."
+    "desc": "Someone who created spaces where practitioners learn from each other.",
+    "honoree": {
+      "name": "Erika Heald",
+      "by": "Host of #ContentChat",
+      "url": "https://erikaheald.com/content-chat/",
+      "img": "/images/honorees/erika-heald.png",
+      "why": "Since 2016 she has hosted #ContentChat, now a weekly LinkedIn livestream and video podcast where content creators, marketers, and strategists share their challenges and how they solve them."
+    }
   }
 ];

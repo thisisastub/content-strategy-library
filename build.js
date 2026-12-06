@@ -1146,7 +1146,12 @@ function renderUpdatePost(data, u) {
 function renderAwardsPage(data) {
   const canonical = SITE + '/best-of-2026/';
   const description = metaDescription('Best of 2026: the resources, tools, and people that moved content strategy forward this year.');
-  const list = (items) => items.map((c) => '    <li><strong>' + esc(c.name) + '</strong>, ' + esc(c.desc) + '</li>').join('\n');
+  const list = (items) => items.map((c) => {
+    const h = c.honoree;
+    if (!h) return '    <li><strong>' + esc(c.name) + '</strong>, ' + esc(c.desc) + '</li>';
+    return '    <li><strong>' + esc(c.name) + '</strong>: <a href="' + escAttr(h.url) + '">' + esc(h.name) + '</a>' +
+      (h.by ? ', ' + esc(h.by) : '') + '. ' + esc(h.why) + '</li>';
+  }).join('\n');
 
   const body = [
     siteHeaderStatic(),

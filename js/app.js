@@ -28,7 +28,7 @@
   // Bump this when the library's content is updated.
   // Auto-stamped by build.js on every build (see stampLastUpdated). Manual edits
   // here are overwritten on the next `node build.js`.
-  const LAST_UPDATED = 'October 18, 2026';
+  const LAST_UPDATED = 'December 6, 2026';
 
   // Web3Forms endpoint for the "Submit a Tool" form. The access key is public by design
   // (Web3Forms routes it to the maintainer's inbox and handles spam filtering server-side).
@@ -396,8 +396,14 @@
   let lastDeepLink = '';
   function openDeepLink(route) {
     const hash = (location.hash || '').replace(/^#/, '');
-    if (!hash || route.view !== 'detail') { lastDeepLink = ''; return; }
-    const key = route.id + '#' + hash;
+    if (!hash || (route.view !== 'detail' && route.view !== 'awards')) { lastDeepLink = ''; return; }
+    const key = (route.id || route.view) + '#' + hash;
+    if (route.view === 'awards') {
+      if (key === lastDeepLink) return;
+      lastDeepLink = key;
+      setTimeout(() => scrollToSection(hash), 0);
+      return;
+    }
     if (key === lastDeepLink) return;
     lastDeepLink = key;
     const PANELS = ['apps', 'share', 'embed', 'cite'];
@@ -1678,12 +1684,30 @@
   }
 
   // ── BEST OF 2026 ──
+  // Each row's id is its category slug, so honoree badges can link straight
+  // to the category they won: /best-of-2026/#lifetime-contribution.
+  const awardId = (name) => String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   function viewAwards() {
-    const row = (c) =>
-      '<div class="award-row">' +
-        '<div class="award-row__body"><h3>' + esc(c.name) + '</h3><p>' + esc(c.desc) + '</p></div>' +
-        '<div class="award-row__tba"><span class="award-row__dot" aria-hidden="true"></span>Honoree to be announced</div>' +
-      '</div>';
+    // A category with an honoree shows its picture in the dotted ring, a link
+    // to the work, and why it was chosen. The rest stay "to be announced".
+    const row = (c) => {
+      const h = c.honoree;
+      if (!h) return (
+        '<div class="award-row" id="' + awardId(c.name) + '">' +
+          '<div class="award-row__body"><h3>' + esc(c.name) + '</h3><p>' + esc(c.desc) + '</p></div>' +
+          '<div class="award-row__tba"><span class="award-row__dot" aria-hidden="true"></span>Honoree to be announced</div>' +
+        '</div>');
+      return (
+        '<div class="award-row award-row--honored" id="' + awardId(c.name) + '">' +
+          '<div class="award-row__body"><h3>' + esc(c.name) + '</h3><p>' + esc(c.desc) + '</p>' +
+            '<p class="award-row__why">' + esc(h.why) + '</p></div>' +
+          '<a class="award-row__honoree" href="' + esc(h.url) + '" target="_blank" rel="noopener">' +
+            '<span class="award-row__dot award-row__dot--img"><img src="' + esc(h.img) + '" alt="" loading="lazy" width="128" height="128"></span>' +
+            '<span class="award-row__who"><strong>' + esc(h.name) + '</strong>' +
+              (h.by ? '<small>' + esc(h.by) + '</small>' : '') + '</span>' +
+          '</a>' +
+        '</div>');
+    };
     const cats = (window.AWARD_CATEGORIES || []).map(row).join('');
     const infl = (window.AWARD_INFLUENCERS || []).map(row).join('');
     return shell(
@@ -1699,7 +1723,7 @@
               '<h1>Best of 2026</h1>' +
               '<p class="awards__lede">The resources, tools, and people that moved content strategy forward this year.</p>' +
               '<p class="awards__sub">Honorees are announced on this page. Each one receives a badge to display on ' +
-                'their own site, linking back to the category they were recognized in.</p>' +
+                'their own site.</p>' +
             '</div>' +
             '<span class="awards__badge" data-inline-svg="/images/best-of-2026-badge.svg" role="img" aria-label="Best of 2026 badge"></span>' +
           '</header>' +

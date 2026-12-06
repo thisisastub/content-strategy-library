@@ -822,9 +822,9 @@ a {
   color: #FFFFFF;
   margin: 0 0 var(--space-6);
 }
-/* Text holds the left two thirds; the right third centers a large dotted
-   ring with the honoree's picture (empty while to be announced), with the
-   name and byline under it. */
+/* Text holds the left two thirds; the right third centers a large round
+   picture of the honoree (an empty dotted ring while to be announced), with
+   the name and byline under it. */
 .award-row {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
@@ -844,7 +844,7 @@ a {
 .award-row__tba { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); text-align: center; font-family: var(--font-sans); font-size: var(--text-sm); color: #BDBCB2; }
 .award-row__dot { width: 128px; height: 128px; border-radius: 50%; border: 1px dashed rgba(255, 255, 255, .35); flex: none; box-sizing: border-box; }
 .award-row__honoree { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); text-align: center; text-decoration: none; color: #FFFFFF; }
-.award-row__dot--img { width: 128px; height: 128px; padding: 6px; border-color: rgba(247, 197, 49, .7); box-sizing: border-box; }
+.award-row__dot--img { width: 128px; height: 128px; border: 0; }
 .award-row__dot--img img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; background: #FFFFFF; }
 .award-row__who { display: flex; flex-direction: column; align-items: center; gap: 2px; font-family: var(--font-sans); }
 .award-row__who strong { font-size: var(--text-base); font-weight: var(--weight-semibold); line-height: 1.35; text-decoration: underline dotted #F7C531; text-underline-offset: 3px; }
